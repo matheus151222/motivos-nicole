@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Motivos para Querer Você 💖</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4em;
+      color: #ff4c4c;
+      text-shadow: 0 0 18px rgba(255, 0, 0, 0.5);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 2;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 3px 12px rgba(255,0,0,0.2);
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 18px rgba(255,0,0,0.3);
+    }
+
+    .reason {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.7;
+      display: none;
+      color: #ffb3b3;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+    }
+
+    .card.open .reason {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #ff9ea8;
+      font-size: 16px;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3em;
+    }
+
+    /* Tela inicial */
+    .start-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .start-screen h2 {
+      font-family: 'Dancing Script', cursive;
+      color: #ff4c4c;
+      font-size: 2.2em;
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    }
+
+    .start-button {
+      background: #ff2e63;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 1.2em;
+      padding: 12px 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    }
+
+    .start-button:hover {
+      background: #ff4f77;
+      transform: scale(1.05);
+    }
+
+    /* pétalas */
+    .petal {
+      position: fixed;
+      top: -10px;
+      width: 14px;
+      height: 14px;
+      background-color: #ff2e63;
+      border-radius: 50% 50% 0 50%;
+      opacity: 0.85;
+      animation: fall linear forwards;
+      transform: rotate(45deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.9em; }
+      .card { font-size: 16px; }
+      .reason { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela inicial -->
+  <div class="start-screen" id="startScreen">
+    <h2>Pronta para descobrir os motivos? 💘</h2>
+    <button class="start-button" onclick="startSite()">Começar 💖</button>
+  </div>
+
+  <h1 id="mainTitle" style="display:none;">10 Motivos para Querer Você 💖</h1>
+
+  <div class="container" id="container">
+    <div class="card" onclick="toggle(this)">
+      Motivo 1 💌
+      <div class="reason">Gosto de como você consegue deixar tudo mais leve. Mesmo nos dias ruins, o simples fato de pensar em você muda tudo.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 2 🌹
+      <div class="reason">Tem algo em você que prende o olhar e a mente. Não é só beleza, é presença. É aquele tipo de pessoa que o coração reconhece de longe.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 3 ☀️
+      <div class="reason">Estar perto de você é paz. É como se o tempo parasse e o mundo ficasse mais bonito só por você estar nele.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 4 💫
+      <div class="reason">Admiro seu jeito de ser. A forma como você sorri, fala, vive. Tudo em você parece natural, e é isso que te faz única.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 5 🎧
+      <div class="reason">Juice WRLD dizia que o amor é um vício, e acho que encontrei o meu. Você virou a música que eu quero ouvir todos os dias.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 6 ❤️
+      <div class="reason">Com você aprendi que o amor não precisa ser perfeito, só precisa ser sincero. E o que eu sinto é exatamente isso.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 7 🌙
+      <div class="reason">Mesmo quando a gente não se fala, é como se você ainda estivesse aqui. De algum jeito, você ficou em mim.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 8 💋
+      <div class="reason">Você tem esse poder de me deixar sem jeito e ao mesmo tempo me fazer sentir em casa. E eu não trocaria isso por nada.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 9 ✨
+      <div class="reason">Desde que te conheci, comecei a acreditar mais nas coisas boas da vida. Você me trouxe vontade de sonhar de novo.</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      Motivo 10 💍
+      <div class="reason">Quando penso no futuro, não imagino lugares nem planos. Só imagino você comigo. E isso já é mais do que suficiente.</div>
+    </div>
+  </div>
+
+  <footer id="footer" style="display:none;">
+    <p>Com carinho, Matheus 💞</p>
+  </footer>
+
+  <audio id="bgMusic" loop>
+    <!-- Coloque aqui sua música -->
+    <source src="Caio Luccas - Tudo Que Eu Faço ft. Oruam (prod. Mozin, Tkd) [OS23TZIPCLA].mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function toggle(card) {
+      card.classList.toggle("open");
+    }
+
+    function startSite() {
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("mainTitle").style.display = "block";
+      document.getElementById("container").style.display = "flex";
+      document.getElementById("footer").style.display = "block";
+      const music = document.getElementById("bgMusic");
+      music.play();
+      setInterval(createPetal, 250);
+    }
+
+    // pétalas animadas
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      petal.style.width = petal.style.height = Math.random() * 18 + 10 + 'px';
+      petal.style.opacity = Math.random() * 0.9 + 0.4;
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 10000);
+    }
+  </script>
+</body>
+</html>
